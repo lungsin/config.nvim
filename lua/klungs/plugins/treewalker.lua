@@ -1,5 +1,6 @@
 return {
   'aaronik/treewalker.nvim',
+  enabled = false,
   keys = {
     -- movement
     { '<C-k>', '<cmd>Treewalker Up<cr>', mode = { 'n', 'v' }, silent = true },
