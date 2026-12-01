@@ -67,8 +67,8 @@ return {
       mappings = {
         -- around_next = 'aN',
         -- inside_next = 'iN',
-        -- around_last = 'aL',
-        -- inside_last = 'iL',
+        around_last = 'aL',
+        inside_last = 'iL',
       },
       custom_textobjects = {
         c = ai.gen_spec.treesitter({ a = '@class.outer', i = '@class.inner' }),
@@ -80,6 +80,16 @@ return {
         },
         f = ai.gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' }),
         g = extra.gen_ai_spec.buffer(),
+        -- `al` selects the entire buffer, `il` selects the current line
+        l = (function()
+          local buffer, line = extra.gen_ai_spec.buffer(), extra.gen_ai_spec.line()
+          return function(ai_type, id, opts)
+            if ai_type == 'a' then
+              return buffer(ai_type, id, opts)
+            end
+            return line(ai_type, id, opts)
+          end
+        end)(),
         o = ai.gen_spec.treesitter({ -- code block
           a = { '@block.outer', '@conditional.outer', '@loop.outer' },
           i = { '@block.inner', '@conditional.inner', '@loop.inner' },
