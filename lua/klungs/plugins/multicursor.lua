@@ -53,6 +53,9 @@ return {
       end)
     end)
 
+    -- bring back cursors if you accidentally clear them
+    set('n', '<leader>gv', mc.restoreCursors)
+
     -- Customize how cursors look.
     local hl = vim.api.nvim_set_hl
     hl(0, 'MultiCursorCursor', { reverse = true })

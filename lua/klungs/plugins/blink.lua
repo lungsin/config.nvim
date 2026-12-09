@@ -16,7 +16,7 @@ return {
     -- see the "default configuration" section below for full documentation on how to define
     -- your own keymap.
     keymap = {
-      preset = 'super-tab',
+      preset = 'default',
       ['<C-y>'] = { 'select_and_accept', 'fallback' },
       ['<C-l>'] = { 'snippet_forward', 'fallback' },
       ['<C-h>'] = { 'snippet_backward', 'fallback' },
