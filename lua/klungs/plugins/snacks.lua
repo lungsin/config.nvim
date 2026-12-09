@@ -3,6 +3,16 @@
 
 local function is_fish_shell() return vim.o.shell:match('fish') ~= nil end
 
+-- Library directories (stdlib, dependencies) for the current buffer, set by ftplugins.
+local function library_dirs()
+  local dirs = vim.b.library_dirs
+  if not dirs or #dirs == 0 then
+    Snacks.notify.warn('No library_dirs for filetype: ' .. vim.bo.filetype)
+    return
+  end
+  return dirs
+end
+
 -- The following is the `nvim-remote` preset from lazygit config, with `--remote-tab` replaced with
 -- `--remote`, and the `--remote-send "q"` (quits lazygit) replaced with hiding the snacks float.
 local function get_lazygit_os_config()
@@ -162,6 +172,23 @@ return {
     { '<leader>fp', function() Snacks.picker.projects() end, desc = 'Projects' },
     { '<leader>fr', function() Snacks.picker.recent() end, desc = 'Recent' },
     { '<leader>fu', function() Snacks.picker.buffers({ modified = true }) end, desc = 'Unsaved Buffers' },
+    -- library (stdlib / dependencies), dirs set per filetype via `vim.b.library_dirs`
+    {
+      '<leader>fl',
+      function()
+        local dirs = library_dirs()
+        if dirs then Snacks.picker.files({ dirs = dirs, title = 'Find Library' }) end
+      end,
+      desc = 'Find Library File',
+    },
+    {
+      '<leader>sl',
+      function()
+        local dirs = library_dirs()
+        if dirs then Snacks.picker.grep({ dirs = dirs, title = 'Grep Library' }) end
+      end,
+      desc = 'Grep Library',
+    },
     -- grep
     { '<leader>sb', function() Snacks.picker.lines() end, desc = 'Current Buffer Lines' },
     { '<leader>sB', function() Snacks.picker.grep_buffers() end, desc = 'Grep Open Buffers' },
@@ -179,9 +206,9 @@ return {
     { '<leader>sh', function() Snacks.picker.help() end, desc = 'Help Pages' },
     { '<leader>sH', function() Snacks.picker.highlights() end, desc = 'Highlights' },
     { '<leader>si', function() Snacks.picker.icons() end, desc = 'Icons' },
-    -- { '<leader>sj', function() Snacks.picker.jumps() end, desc = 'Jumps' },
+    { '<leader>sj', function() Snacks.picker.jumps() end, desc = 'Jumps' },
     { '<leader>sk', function() Snacks.picker.keymaps() end, desc = 'Keymaps' },
-    { '<leader>sl', function() Snacks.picker.loclist() end, desc = 'Location List' },
+    -- { '<leader>sl', function() Snacks.picker.loclist() end, desc = 'Location List' },
     { '<leader>sm', function() Snacks.picker.marks() end, desc = 'Marks' },
     { '<leader>sM', function() Snacks.picker.man() end, desc = 'Man Pages' },
     { '<leader>sp', function() Snacks.picker.lazy() end, desc = 'Search for Plugin Spec' },
