@@ -9,7 +9,13 @@ return {
   ---@type wk.Opts
   opts = {
     preset = 'helix',
+    -- auto triggers skip single lowercase keys other than g/z, so add `q` (multicursor prefix) manually
+    triggers = {
+      { '<auto>', mode = 'nxso' },
+      { 'q', mode = { 'n', 'x' } },
+    },
     spec = {
+      { 'q', group = 'Multicursor', mode = { 'n', 'x' } },
       { '<leader>a', group = 'AI' },
       -- { '<leader>b', group = 'Buffer/Bookmark (Harpoon)' },
       { '<leader>c', group = 'Code editor' },

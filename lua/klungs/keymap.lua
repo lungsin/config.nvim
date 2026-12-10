@@ -28,10 +28,10 @@ vim.keymap.set('n', '<M-right>', '<c-w><right>', { desc = 'Focus window right' }
 vim.keymap.set('n', '<M-up>', '<c-w><up>', { desc = 'Focus window up' })
 vim.keymap.set('n', '<M-down>', '<c-w><down>', { desc = 'Focus window down' })
 
-vim.keymap.set('n', '<M-S-left>', '<c-w><', { desc = 'Focus window left' })
-vim.keymap.set('n', '<M-S-right>', '<c-w>>', { desc = 'Focus window right' })
-vim.keymap.set('n', '<M-S-up>', '<c-w>+', { desc = 'Focus window up' })
-vim.keymap.set('n', '<M-S-down>', '<c-w>-', { desc = 'Focus window down' })
+vim.keymap.set('n', '<M-S-left>', '<c-w><', { desc = 'Resize window left' })
+vim.keymap.set('n', '<M-S-right>', '<c-w>>', { desc = 'Resize window right' })
+vim.keymap.set('n', '<M-S-up>', '<c-w>+', { desc = 'Resize window up' })
+vim.keymap.set('n', '<M-S-down>', '<c-w>-', { desc = 'Resize window down' })
 
 -- Save buffer
 vim.keymap.set({ 'i', 'x', 'n', 's' }, '<c-s>', '<cmd>w<cr>', { desc = 'Save buffer' })

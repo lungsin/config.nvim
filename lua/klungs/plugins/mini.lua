@@ -33,7 +33,7 @@ local function ai_whichkey()
   local m = {}
 
   local ai_opts = { a = 'Around', i = 'Inside' }
-  local np_opts = { n = 'Next', p = 'Prev' }
+  local np_opts = { n = 'Next', L = 'Prev' }
   -- setup textobject
   for k, v in pairs(spec) do
     for ai in pairs(ai_opts) do
