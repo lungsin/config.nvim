@@ -1,32 +1,15 @@
-; Declarations
-[
-  (procedure_declaration)
-  (struct_declaration)
-  (enum_declaration)
-] @fold
+; Foldable regions for Jai.
 
-; Control flow
-[
-  (if_statement)
-  (static_if_statement)
-  (else_clause)
-  (for_statement)
-  (while_statement)
-  (if_case_statement)
-] @fold
-
-; Blocks and literals
 [
   (block)
-  (struct_or_union_block)
-  (struct_literal)
-  (anonymous_enum_type)
-  (array_literal)
+  (field_block)
   (asm_statement)
-  (modify_block)
+  (parenthesized_list)
+  (array_literal)
+  (array_literal_members)
+  (struct_literal)
+  (struct_literal_members)
+  (module_parameters_statement)
 ] @fold
 
-; Comments
-[
-  (block_comment)
-] @fold
+(comment) @fold

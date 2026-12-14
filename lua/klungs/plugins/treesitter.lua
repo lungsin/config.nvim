@@ -105,9 +105,9 @@ return {
           require('nvim-treesitter.parsers').jai = {
             ---@diagnostic disable-next-line: missing-fields
             install_info = {
-              url = 'https://github.com/constantitus/tree-sitter-jai.git',
-              revision = '2763e5001856ea7b5047e780e8dec95a07072d59',
-              branch = 'master',
+              url = 'https://github.com/NickTsaizer/jai-slop-sitter.git',
+              revision = '3a1ceb43dbeb01acf3318c730bbdbd0c59763b66',
+              branch = 'main',
             },
             tier = 2,
           }
